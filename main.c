@@ -37,8 +37,6 @@
 * application where a failure of the Product or any consequences of the use
 * thereof can reasonably be expected to result in personal injury.
 *******************************************************************************/
-
-
 #include "cy_pdl.h"
 #include "cybsp.h"
 #include "cycfg_pins.h"
@@ -64,42 +62,57 @@
 #if PDL_PIN_CONFIGURATION
 /* This structure is used to initialize a single GPIO pin using PDL configuration.*/
 const cy_stc_gpio_pin_config_t P21_4_Pin_Init =
-    {
-        .outVal = 1u,                    /* Pin output state */
-        .driveMode = CY_GPIO_DM_PULLUP,  /* Drive mode */
-        .hsiom = HSIOM_SEL_GPIO,         /* HSIOM selection */
-        .intEdge = CY_GPIO_INTR_FALLING, /* Interrupt Edge type */
-        .intMask = CY_GPIO_INTR_EN_MASK, /* Interrupt enable mask */
-        .vtrip = CY_GPIO_VTRIP_CMOS,     /* Input buffer voltage trip type */
-        .slewRate = CY_GPIO_SLEW_FAST,   /* Output buffer slew rate */
-        .driveSel = CY_GPIO_DRIVE_FULL,  /* Drive strength */
-        .vregEn = 0u,                    /* SIO pair output buffer mode */
-        .ibufMode = 0u,                  /* SIO pair input buffer mode */
-        .vtripSel = 0u,                  /* SIO pair input buffer trip point */
-        .vrefSel = 0u,                   /* SIO pair reference voltage for input buffer trip point */
-        .vohSel = 0u                     /* SIO pair regulated voltage output level */
+{
+    .outVal = 1u,                    /* Pin output state */
+    .driveMode = CY_GPIO_DM_PULLUP,  /* Drive mode */
+    .hsiom = HSIOM_SEL_GPIO,         /* HSIOM selection */
+    .intEdge = CY_GPIO_INTR_FALLING, /* Interrupt Edge type */
+    .intMask = CY_GPIO_INTR_EN_MASK, /* Interrupt enable mask */
+    .vtrip = CY_GPIO_VTRIP_CMOS,     /* Input buffer voltage trip type */
+    .slewRate = CY_GPIO_SLEW_FAST,   /* Output buffer slew rate */
+    .driveSel = CY_GPIO_DRIVE_FULL,  /* Drive strength */
+    .vregEn = 0u,                    /* SIO pair output buffer mode */
+    .ibufMode = 0u,                  /* SIO pair input buffer mode */
+    .vtripSel = 0u,                  /* SIO pair input buffer trip point */
+    .vrefSel = 0u,                   /* SIO pair reference voltage for input buffer trip point */
+    .vohSel = 0u                     /* SIO pair regulated voltage output level */
 };
 #endif
 
 /* This structure is used to initialize a full GPIO Port using PDL configuration */
-const cy_stc_gpio_prt_config_t port13_Init =
-    {
-        .out = 0x000000FFu,        /* Initial output data for the IO pins in the port */
-        .intrMask = 0x00000000u,   /* Interrupt enable mask for the port interrupt */
-        .intrCfg = 0x00000000u,    /* Port interrupt edge detection configuration */
-        .cfg = 0xEEEEEEEEu,        /* Port drive modes and input buffer enable configuration */
-        .cfgIn = 0x00000000u,      /* Port input buffer configuration */
-        .cfgOut = 0x00000000u,     /* Port output buffer configuration */
-        .cfgSIO = 0x00000000u,     /* Port SIO configuration */
-        .sel0Active = 0x00000000u, /* HSIOM selection for port pins 0,1,2,3 */
-        .sel1Active = 0x00000000u, /* HSIOM selection for port pins 4,5,6,7 */
+#if defined (CY_DEVICE_TVIIBE1M)
+const cy_stc_gpio_prt_config_t port7_Init =
+{
+    .out = 0x000000FFu,                      /* Initial output data for the IO pins in the port */
+    .intrMask = 0x00000000u,                 /* Interrupt enable mask for the port interrupt */
+    .intrCfg = 0x00000000u,                  /* Port interrupt edge detection configuration */
+    .cfg = 0xEEEEEEEEu,                      /* Port drive modes and input buffer enable configuration */
+    .cfgIn = 0x00000000u,                    /* Port input buffer configuration */
+    .cfgOut = 0x00000000u,                   /* Port output buffer configuration */
+    .cfgSIO = 0x00000000u,                   /* Port SIO configuration */
+    .sel0Active = 0x00000000u,               /* HSIOM selection for port pins 0,1,2,3 */
+    .sel1Active = 0x00000000u,               /* HSIOM selection for port pins 4,5,6,7 */
 };
+#else
+const cy_stc_gpio_prt_config_t port13_Init =
+{
+    .out = 0x000000FFu,                      /* Initial output data for the IO pins in the port */
+    .intrMask = 0x00000000u,                 /* Interrupt enable mask for the port interrupt */
+    .intrCfg = 0x00000000u,                  /* Port interrupt edge detection configuration */
+    .cfg = 0xEEEEEEEEu,                      /* Port drive modes and input buffer enable configuration */
+    .cfgIn = 0x00000000u,                    /* Port input buffer configuration */
+    .cfgOut = 0x00000000u,                   /* Port output buffer configuration */
+    .cfgSIO = 0x00000000u,                   /* Port SIO configuration */
+    .sel0Active = 0x00000000u,               /* HSIOM selection for port pins 0,1,2,3 */
+    .sel1Active = 0x00000000u,               /* HSIOM selection for port pins 4,5,6,7 */
+};
+#endif
 
 /* This structure initializes the Port5 interrupt for the NVIC */
 cy_stc_sysint_t intrCfg =
-{        
-    .intrSrc = ((NvicMux3_IRQn << CY_SYSINT_INTRSRC_MUXIRQ_SHIFT) | CYBSP_USER_BTN_IRQ), /* Interrupt source is GPIO port 0 interrupt */
-    .intrPriority = GPIO_INTERRUPT_PRIORITY                                              /* Interrupt priority is 7 */
+{
+    .intrSrc = (cy_sysint_int_src_t)((NvicMux3_IRQn << CY_SYSINT_INTRSRC_MUXIRQ_SHIFT) | CYBSP_USER_BTN1_IRQ), /* Interrupt source is GPIO port 0 interrupt */
+    .intrPriority = GPIO_INTERRUPT_PRIORITY                                                                   /* Interrupt priority is 7 */
 };
 
 uint32 pinState = 0ul;
@@ -123,7 +136,6 @@ uint32 pinState = 0ul;
 /*******************************************************************************
 * Function Prototypes
 ********************************************************************************/
-
 static void pdl_code_example();
 
 /*******************************************************************************
@@ -144,9 +156,7 @@ volatile bool gpio_intr_flag = false;
 *******************************************************************************/
 int main(void)
 {
-
    pdl_code_example();
-
 }
 
 /*******************************************************************************
@@ -204,7 +214,11 @@ static void pdl_code_example()
     /* the configuration data into direct register writes for the whole port. Its limitation */
     /* is that it must configure all pins in a port and the user must calculate the */
     /* combined register values for all pins. */
-    Cy_GPIO_Port_Init(GPIO_PRT13, &port13_Init);
+    #if defined (CY_DEVICE_TVIIBE1M)
+        Cy_GPIO_Port_Init(GPIO_PRT7, &port7_Init);
+    #else
+        Cy_GPIO_Port_Init(GPIO_PRT13, &port13_Init);
+    #endif
 
     /* Initialize USER_LED */
     Cy_GPIO_Pin_FastInit(CYBSP_USER_LED_PORT, CYBSP_USER_LED_PIN, CY_GPIO_DM_STRONG, 1UL, HSIOM_SEL_GPIO);
@@ -278,10 +292,15 @@ static void pdl_code_example()
         /* at the same time. May not be thread or multi-core safe due to possible */
         /* read-modify-write operations. All pins in a Port under direct register */
         /* control should only be accessed by a single CPU core. */
-
-        portReadValue = GPIO_PRT13->IN;
-        portReadValue++;
-        GPIO_PRT13->OUT = portReadValue;
+        #if defined (CY_DEVICE_TVIIBE1M)
+                portReadValue = GPIO_PRT7->IN;
+                portReadValue++;
+                GPIO_PRT7->OUT = portReadValue;
+        #else
+                portReadValue = GPIO_PRT13->IN;
+                portReadValue++;
+                GPIO_PRT13->OUT = portReadValue;
+        #endif
     }
 }
 

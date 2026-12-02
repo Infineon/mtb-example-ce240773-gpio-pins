@@ -5,21 +5,21 @@ This code example demonstrates the GPIO pin operation on the TRAVEO&trade; T2G M
 
 [View this README on GitHub.](https://github.com/Infineon/mtb-example-ce240773-gpio-pins)
 
-[Provide feedback on this code example.](https://yourvoice.infineon.com/jfe/form/SV_1NTns53sK2yiljn?Q_EED=eyJVbmlxdWUgRG9jIElkIjoiQ0UyNDA3NzMiLCJTcGVjIE51bWJlciI6IjAwMi00MDc3MyIsIkRvYyBUaXRsZSI6IlBETDogR1BJTyBwaW5zIiwicmlkIjoia29qaS5taXp1bW90b0BpbmZpbmVvbi5jb20iLCJEb2MgdmVyc2lvbiI6IjEuMy4wIiwiRG9jIExhbmd1YWdlIjoiRW5nbGlzaCIsIkRvYyBEaXZpc2lvbiI6Ik1DRCIsIkRvYyBCVSI6IkFVVE8iLCJEb2MgRmFtaWx5IjoiQVVUTyBNQ1UifQ==)
+[Provide feedback on this code example.](https://yourvoice.infineon.com/jfe/form/SV_1NTns53sK2yiljn?Q_EED=eyJVbmlxdWUgRG9jIElkIjoiQ0UyNDA3NzMiLCJTcGVjIE51bWJlciI6IjAwMi00MDc3MyIsIkRvYyBUaXRsZSI6IlBETDogR1BJTyBwaW5zIiwicmlkIjoia29qaS5taXp1bW90b0BpbmZpbmVvbi5jb20iLCJEb2MgdmVyc2lvbiI6IjEuNC4wIiwiRG9jIExhbmd1YWdlIjoiRW5nbGlzaCIsIkRvYyBEaXZpc2lvbiI6Ik1DRCIsIkRvYyBCVSI6IkFVVE8iLCJEb2MgRmFtaWx5IjoiQVVUTyBNQ1UifQ==)
 
 ## Requirements
 
-- [ModusToolbox&trade;](https://www.infineon.com/modustoolbox) v3.7 or later (tested with v3.7)
+- [ModusToolbox&trade;](https://www.infineon.com/modustoolbox) v3.9 or later (tested with v3.9)
 - Board support package (BSP) minimum required version 3.0.0
 - Programming language: C
-- Associated parts: [TRAVEO&trade; T2G family Cluster series](https://www.infineon.com/cms/en/product/microcontroller/32-bit-traveo-t2g-arm-cortex-microcontroller/32-bit-traveo-t2g-arm-cortex-for-cluster/), [TRAVEO&trade; T2G family body high CYT4BF series](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-body/t2g-cyt4bf) and [TRAVEO&trade; T2G family body high CYT6BJ series](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-body/t2g-cyt6bj)
+- Associated parts: [TRAVEO&trade; T2G family Cluster series](https://www.infineon.com/cms/en/product/microcontroller/32-bit-traveo-t2g-arm-cortex-microcontroller/32-bit-traveo-t2g-arm-cortex-for-cluster/), [TRAVEO&trade; T2G family body high CYT4BF series](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-body/t2g-cyt4bf), [TRAVEO&trade; T2G family body high CYT6BJ series](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-body/t2g-cyt6bj), [TRAVEO&trade; T2G family body entry CYT2B7 series](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-body/t2g-cyt2b7) and [TRAVEO&trade; T2G family body entry CYT2BL series](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-body/t2g-cyt2bl).
 
 
 ## Supported toolchains (make variable 'TOOLCHAIN')
 
 - GNU Arm&reg; Embedded Compiler v14.2.1 (`GCC_ARM`) – Default value of `TOOLCHAIN`
 - Arm&reg; Compiler v6.22 (`ARM`)
-- IAR C/C++ Compiler v9.50.2 (`IAR`)
+- IAR C/C++ Compiler v9.70.4 (`IAR`)
 
 ## Supported kits (make variable 'TARGET')
 
@@ -28,7 +28,9 @@ This code example demonstrates the GPIO pin operation on the TRAVEO&trade; T2G M
 - [TRAVEO&trade; T2G Body high Lite Kit](https://www.infineon.com/evaluation-board/KIT-T2G-B-H-LITE) (`KIT_T2G-B-H_LITE`)
 - [TRAVEO&trade; T2G Body high Evaluation Kit](https://www.infineon.com/evaluation-board/KIT-T2G-B-H-EVK) (`KIT_T2G-B-H_EVK`)
 - [TRAVEO&trade; T2G Cluster 4M Lite Kit](https://www.infineon.com/cms/en/product/evaluation-boards/kit_t2g_c-2d-4m_lite/) (`KIT_T2G_C-2D-4M_LITE`)
-- [TRAVEO&trade; T2G Body high 16M Evaluation Kit](https://www.infineon.com/design-resources/finder-selection-tools/evaluation-board) (`KIT_T2G_B-H-16M_LITE`)
+- [TRAVEO&trade; T2G Body high 16M Evaluation Kit](https://www.infineon.com/evaluation-board/KIT-T2G-B-H-16M-LITE) (`KIT_T2G_B-H-16M_LITE`)
+- [TRAVEO&trade; T2G Body Entry Evaluation Kit](https://www.infineon.com/cms/en/product/evaluation-boards/kit_t2g-b-e_lite/) (`KIT_T2G-B-E_LITE`)
+- [TRAVEO&trade; T2G Body Entry 2GO](https://www.infineon.com/design-resources/finder-selection-tools/evaluation-board) (`KIT_T2G-B-E_2GO`)
 
 ## Hardware setup
 
@@ -196,6 +198,7 @@ For more details, see the [ModusToolbox&trade; tools package user guide](https:/
 
 4. When you release user button1, notice that user LED1 turns OFF and then blinks twice, demonstrating the pin interrupt functionality.
 
+   **Note:** For KIT_T2G-B-E_LITE and KIT_T2G-B-E_2GO, when you release user button1, notice that user LED1 turns OFF and then blinks once because of the Hardware connection is different.
 
 ## Debugging
 
@@ -222,7 +225,7 @@ Follow the instructions in your preferred IDE.
 
 This example illustrates the configuration of GPIO pins, including reading, writing, and handling interrupts using multiple GPIO PDL methods. This example shows different approaches to utilizing GPIO pins to fulfill the project's requirements.
 
-To demonstrate individual GPIO pin access, the example reads the value from the reference pin (user button1) and writes it to the user LED1. The user LED1 blinks twice to demonstrate various GPIO functions. The user button1 is configured to generate an interrupt on a falling edge, which occurs when the button is released. The interrupt routine sets a flag to trigger the blinking sequence within the example loop. 
+To demonstrate individual GPIO pin access, the example reads the value from the reference pin (user button1) and writes it to the user LED1. The user LED1 blinks twice to demonstrate various GPIO functions. The user button1 is configured to generate an interrupt on a rising edge, which occurs when the button is released. The interrupt routine sets a flag to trigger the blinking sequence within the example loop. 
 
 #### Pin configuration
 
@@ -236,7 +239,7 @@ The function [Cy_GPIO_Pin_FastInit ()](https://infineon.github.io/mtb-pdl-cat1/p
 
 For example, to configure a pin for strong drive mode to write data, and then reconfigure it to High-Z mode to read data, you can use the following snippet.
 
-```
+```c
 /* Initialize USER_LED */
 Cy_GPIO_Pin_FastInit(CYBSP_USER_LED_PORT, CYBSP_USER_LED_PIN, CY_GPIO_DM_STRONG, 1UL, HSIOM_SEL_GPIO);
 ```
@@ -244,7 +247,7 @@ Cy_GPIO_Pin_FastInit(CYBSP_USER_LED_PORT, CYBSP_USER_LED_PIN, CY_GPIO_DM_STRONG,
 
 The most code-efficient method to configure all attributes for a full port of pins is by using the [Cy_GPIO_Port_Init ()](https://infineon.github.io/mtb-pdl-cat1/pdl_api_reference_manual/html/group__group__gpio__functions__init.html#gaece2166923613cf7abb536d8a05bfd45)` function along with a port configuration structure. This approach consolidates all the configuration data into direct register writes for the whole port. However, its limitation is that it requires the configuration of all pins within a port, and the user must calculate the combined register values for all pins.
 
-```
+```c
 Cy_GPIO_Port_Init(GPIO_PRT13, &port13_Init);
 ```
 
@@ -254,7 +257,7 @@ The following methods allow you to read from a GPIO pin using various available 
 
 Most GPIO driver functions require a minimum of two arguments: the port and the pin within that port. The port argument expects the base address of the port’s registers. while the pin argument expects the pin number within the port.
 
-```c++
+```c
 Cy_GPIO_Read(CYBSP_USER_BUTTON_PORT, CYBSP_USER_BUTTON_PIN);
 ```
 
@@ -263,25 +266,25 @@ Cy_GPIO_Read(CYBSP_USER_BUTTON_PORT, CYBSP_USER_BUTTON_PIN);
 
 The PDL API documentation provides multiple ways of writing to GPIO pins. The main method is to use the [Cy_GPIO_Write()](https://infineon.github.io/mtb-pdl-cat1/pdl_api_reference_manual/html/group__group__gpio__functions__gpio.html#ga849c813d6771bf8d3c59b89b28a07bca) function.
 
-```c++
+```c
 Cy_GPIO_Write(CYBSP_USER_LED_PORT, CYBSP_USER_LED_PIN, CYBSP_LED_STATE_OFF);
 ```
 
 The pin Invert function inverts the current state of the pin:
 
-```c++
+```c
 Cy_GPIO_Inv(CYBSP_USER_LED_PORT, CYBSP_USER_LED_PIN);
 ```
 
 The pin Clear function clears the pin output to logic state LOW:
 
-```c++
+```c
 Cy_GPIO_Clr(CYBSP_USER_LED_PORT, CYBSP_USER_LED_PIN);
 ```
 
 The pin Set function sets the pin output to logic state HIGH:
 
-```c++
+```c
 Cy_GPIO_Set(CYBSP_USER_LED_PORT, CYBSP_USER_LED_PIN);
 ```
 
@@ -290,7 +293,7 @@ Cy_GPIO_Set(CYBSP_USER_LED_PORT, CYBSP_USER_LED_PIN);
 
 Direct register access is used to interface with multiple pins in a single port simultaneously. However, these accesses may not be thread- or multi-core-safe due to possible read-modify-write operations. Therefore, all pins in a port that are under direct register control should only be accessed by a single CPU core, unless system-level access protections are implemented.
 
-```c++
+```c
 portReadValue = GPIO_PRT13->IN;
 
 portReadValue++;
@@ -302,15 +305,15 @@ GPIO_PRT13->OUT = portReadValue;
 
 To generate a pin interrupt, configure it to trigger on rising, falling, or both edges, and ensure it is masked so that the pin signal is sent to the interrupt controller vector for that port.
 
-```c++
+```c
 Cy_GPIO_SetInterruptEdge(CYBSP_USER_BUTTON_PORT, CYBSP_USER_BUTTON_PIN, CY_GPIO_INTR_RISING);
 Cy_GPIO_SetInterruptMask(CYBSP_USER_BUTTON_PORT, CYBSP_USER_BUTTON_PIN, CY_GPIO_INTR_EN_MASK);
 ```
 
 The port interrupt vector must then be configured, cleared, and enabled to be triggered from the port interrupt signal and mapped to the desired interrupt service routine (ISR). See the [PDL Cy_SysInt()](https://infineon.github.io/mtb-pdl-cat1/pdl_api_reference_manual/html/group__group__sysint__functions.html#gab2ff6820a898e9af3f780000054eea5d) documentation for more information on interrupt configuration and usage.
 
-```c++
-/* Configure CM7+ CPU GPIO interrupt vector for Port 0 */
+```c
+/* Configure CPU GPIO interrupt vector */
 Cy_SysInt_Init(&intrCfg, gpio_interrupt_handler_PDL);
 NVIC_ClearPendingIRQ((IRQn_Type)intrCfg.intrSrc);
 NVIC_EnableIRQ((IRQn_Type) NvicMux3_IRQn);
@@ -318,7 +321,7 @@ NVIC_EnableIRQ((IRQn_Type) NvicMux3_IRQn);
 
 After an interrupt occurs, the pin interrupt must be cleared before exiting the ISR so that the edge detection logic is reset to allow the detection of the next edge.
 
-```c++
+```c
 static void gpio_interrupt_handler_PDL()
 {
    gpio_intr_flag = true;
@@ -346,14 +349,12 @@ Resources  | Links
 -----------|----------------------------------
 Application notes  | [AN235305](https://www.infineon.com/assets/row/public/documents/10/42/infineon-an235305-getting-started-with-traveo-t2g-family-mcus-in-modustoolbox-applicationnotes-en.pdf) – Getting started with TRAVEO™ T2G family MCUs in ModusToolbox&trade; <br> [AN220193](https://www.infineon.com/assets/row/public/documents/10/42/infineon-an220118---gpio-usage-setup-in-traveo-t2g-family-applicationnotes-en.pdf) – GPIO usage setup in TRAVEO&trade; T2G family <br> 
 Code examples  | [Using ModusToolbox&trade;](https://github.com/Infineon/Code-Examples-for-ModusToolbox-Software) on GitHub
-Device documentation | [TRAVEO&trade; T2G body high family MCUs datasheets](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-body/t2g-cyt4bf#documents) <br> [TRAVEO&trade; T2G body high 16M family MCUs datasheets](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-body/t2g-cyt6bj/#documents) <br> [TRAVEO&trade; T2G body high family MCUs architecture/registers reference manuals](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-body#documents) <br>[TRAVEO&trade; T2G cluster family MCUs datasheets for CYT4DN](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-cluster/#documents) <br> [TRAVEO&trade; T2G cluster family MCUs architecture/registers reference manuals for CYT4DN](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-cluster/#documents) <br> [TRAVEO&trade; T2G cluster family MCUs datasheets for CYT3DL](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-cluster/#documents) <br> [TRAVEO&trade; T2G cluster family MCUs architecture/registers reference manuals for CYT3DL](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-cluster/#documents)　<br>  
+Device documentation | [TRAVEO&trade; T2G body high family MCUs datasheets](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-body/t2g-cyt4bf#documents) <br> [TRAVEO&trade; T2G body high 16M family MCUs datasheets](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-body/t2g-cyt6bj/#documents) <br> [TRAVEO&trade; T2G body high family MCUs architecture/registers reference manuals](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-body#documents) <br>[TRAVEO&trade; T2G cluster family MCUs datasheets for CYT4DN](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-cluster/#documents) <br> [TRAVEO&trade; T2G cluster family MCUs architecture/registers reference manuals for CYT4DN](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-cluster/#documents) <br> [TRAVEO&trade; T2G cluster family MCUs datasheets for CYT3DL](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-cluster/#documents) <br> [TRAVEO&trade; T2G cluster family MCUs architecture/registers reference manuals for CYT3DL](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-cluster/#documents)　<br> [TRAVEO&trade; T2G entry family MCUs datasheets for CYT2B7](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-body/t2g-cyt2b7#documents) <br> [TRAVEO&trade; T2G entry family MCUs architecture/registers reference manuals for CYT2B7](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-body/t2g-cyt2b7#documents) <br> [TRAVEO&trade; T2G entry family MCUs datasheets for CYT2BL](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-body/t2g-cyt2bl#documents) <br>  
 Development kits | Select your kits from the [Evaluation board finder](https://www.infineon.com/cms/en/design-support/finder-selection-tools/product-finder/evaluation-board).
 Libraries on GitHub  | [mtb-pdl-cat1](https://github.com/Infineon/mtb-pdl-cat1) – Peripheral Driver Library (PDL) 　<br> [retarget-io](https://github.com/Infineon/retarget-io/tree/master) – Utility library to retarget STDIO messages to a UART port　
  <br> Tools  | [ModusToolbox&trade;](https://www.infineon.com/modustoolbox) – ModusToolbox&trade; software is a collection of easy-to-use libraries and tools enabling rapid development with Infineon MCUs for applications ranging from wireless and cloud-connected systems, edge AI/ML, embedded sense and control, to wired USB connectivity using PSOC&trade; Industrial/IoT MCUs, AIROC&trade; Wi-Fi and Bluetooth&reg; connectivity devices, XMC&trade; Industrial MCUs, and EZ-USB&trade;/EZ-PD&trade; wired connectivity controllers. ModusToolbox&trade; incorporates a comprehensive set of BSPs, HAL, libraries, configuration tools, and provides support for industry-standard IDEs to fast-track your embedded application development.
+
 <br>
-
-
-
 
 
 ## Other resources
@@ -373,8 +374,10 @@ Document title: *CE240773 – PDL: GPIO pins*
 | ------- | --------------------- |
 | 1.0.0   | New code example      |
 | 1.1.0   | Added support for KIT_T2G-B-H_EVK, KIT_T2G-B-H_LITE and KIT_T2G_C-2D-4M_LITE, and updated to support ModusToolbox&trade; v3.7. |
-| 1.2.0   | Added support for KIT_T2G_B-H-16M_LITE  |
-  1.3.0   | Updated design.modus of the KIT_T2G_B-H-16M_LITE and KIT_T2G_C-2D-4M_LITE for addressing CLK warning      |
+| 1.2.0   | Added support for KIT_T2G_B-H-16M_LITE |
+| 1.3.0   | Updated design.modus of the KIT_T2G_B-H-16M_LITE and KIT_T2G_C-2D-4M_LITE for addressing CLK warning |
+| 1.4.0   | Added support for KIT_T2G-B-E_2GO, KIT_T2G-B-E_LITE and updated to support ModusToolbox&trade; v3.9 | 
+
 <br>
 
 All referenced product or service names and trademarks are the property of their respective owners.
